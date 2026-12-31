@@ -101,10 +101,10 @@ header {
  inset:0;
  z-index:-1;
  background:linear-gradient(
- 90deg,
- rgba(0,0,0,.82),
- rgba(0,0,0,.55) 43%,
- rgba(0,0,0,.12)
+  90deg,
+  rgba(0,0,0,.82),
+  rgba(0,0,0,.55) 43%,
+  rgba(0,0,0,.12)
  );
 }
 
@@ -404,6 +404,32 @@ footer a {
 
 footer .logo {color:white}
 
+/* WHATSAPP BUSINESS */
+
+.whatsapp-button {
+ position:fixed;
+ right:22px;
+ bottom:22px;
+ width:62px;
+ height:62px;
+ background:#25D366;
+ color:white;
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:34px;
+ text-decoration:none;
+ box-shadow:0 5px 20px #0004;
+ z-index:9999;
+ transition:.25s;
+}
+
+.whatsapp-button:hover {
+ transform:scale(1.12);
+ background:#1ebe5d;
+}
+
 /* MOBILE */
 
 @media(max-width:760px) {
@@ -588,11 +614,22 @@ footer .logo {color:white}
  <a class="logo" href="#home">Youccy<span>.</span></a>
  <p>Il tuo appuntamento, in modo semplice.</p>
  <p>Email: <a href="mailto:youccy08@gmail.com">youccy08@gmail.com</a></p>
- <p>Orari e indirizzo: Tsushima </p>
+ <p>Orari e indirizzo: Tsushima</p>
  <p style="margin-top:25px;font-size:12px">
   © 2026 Youccy. Tutti i diritti riservati.
  </p>
 </footer>
+
+<!-- WHATSAPP BUSINESS -->
+<a
+ class="whatsapp-button"
+ href="https://wa.me/639273931365?text=Ciao%21%20Ho%20visitato%20Youccy%20e%20vorrei%20informazioni%20su%20un%20appuntamento."
+ target="_blank"
+ rel="noopener noreferrer"
+ aria-label="Contattaci su WhatsApp Business"
+>
+ <span aria-hidden="true">☏</span>
+</a>
 
 <script>
 const calendar=document.getElementById('calendar');
@@ -795,4 +832,3 @@ renderCalendar();
 
 </body>
 </html>
-
