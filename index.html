@@ -4,327 +4,434 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Youccy | Prenota un appuntamento</title>
+<meta name="theme-color" content="#111111">
+<meta name="description" content="Prenota il tuo appuntamento con Youccy.">
+<title>Youccy — Prenota il tuo appuntamento</title>
 
 <style>
+:root {
+ --accent:#a994ff;
+ --purple:#7658e9;
+ --ink:#171717;
+ --paper:#f7f6f2;
+}
+
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
 }
 
 html {
-    scroll-behavior: smooth;
+ scroll-behavior:smooth;
+ scroll-padding-top:85px;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #f7f8fc;
-    color: #202033;
+ font-family:Arial,Helvetica,sans-serif;
+ background:var(--paper);
+ color:var(--ink);
+ line-height:1.5;
 }
 
-:root {
-    --accent: #7357ff;
-    --dark: #17172a;
-    --muted: #77778a;
+button,input,select,textarea {
+ font:inherit;
 }
+
+button {cursor:pointer}
 
 header {
-    height: 75px;
-    padding: 0 8%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: white;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    box-shadow: 0 2px 15px #00000008;
+ height:74px;
+ padding:0 7%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ background:white;
+ position:sticky;
+ top:0;
+ z-index:20;
+ border-bottom:1px solid #eee;
 }
 
 .logo {
-    font-size: 27px;
-    font-weight: 900;
-    color: var(--dark);
+ font-size:29px;
+ font-weight:900;
+ letter-spacing:-1.5px;
+ color:#171717;
+ text-decoration:none;
 }
 
-.logo span {
-    color: var(--accent);
+.logo span {color:var(--purple)}
+
+.btn {
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ border:0;
+ border-radius:999px;
+ padding:14px 23px;
+ background:var(--purple);
+ color:white;
+ font-weight:bold;
+ text-decoration:none;
+ transition:.2s;
 }
 
-button {
-    cursor: pointer;
-    border: none;
-    font-weight: bold;
-    transition: .2s;
+.btn:hover {
+ background:#6043d0;
+ transform:translateY(-2px);
 }
 
-.primary {
-    background: var(--accent);
-    color: white;
-    padding: 14px 24px;
-    border-radius: 12px;
-}
-
-.primary:hover {
-    background: #5b40e8;
-    transform: translateY(-2px);
-}
+/* HERO */
 
 .hero {
-    padding: 100px 8%;
-    text-align: center;
-    background: linear-gradient(135deg,#eeebff,#ffffff,#f0edff);
+ min-height:650px;
+ display:flex;
+ align-items:center;
+ padding:90px 9%;
+ position:relative;
+ isolation:isolate;
+ color:white;
+ background:#191919 url("vagabond-bg.webp") center 53%/cover no-repeat;
+}
+
+.hero:before {
+ content:"";
+ position:absolute;
+ inset:0;
+ z-index:-1;
+ background:linear-gradient(
+ 90deg,
+ rgba(0,0,0,.82),
+ rgba(0,0,0,.55) 43%,
+ rgba(0,0,0,.12)
+ );
+}
+
+.hero-content {
+ max-width:680px;
+}
+
+.eyebrow {
+ font-size:12px;
+ letter-spacing:3px;
+ text-transform:uppercase;
+ color:#d4caff;
+ font-weight:800;
+ margin-bottom:20px;
 }
 
 .hero h1 {
-    font-size: clamp(35px, 5vw, 58px);
-    max-width: 750px;
-    margin: 0 auto 20px;
-    line-height: 1.15;
+ font-family:Georgia,serif;
+ font-size:clamp(43px,6.4vw,78px);
+ line-height:1.04;
+ font-weight:500;
+ margin-bottom:22px;
 }
 
 .hero h1 span {
-    color: var(--accent);
+ color:#c3b4ff;
+ font-style:italic;
 }
 
 .hero p {
-    color: var(--muted);
-    font-size: 17px;
-    margin-bottom: 30px;
-    line-height: 1.6;
+ max-width:510px;
+ color:#e5e3e3;
+ font-size:17px;
+ line-height:1.8;
+ margin-bottom:30px;
 }
+
+.hero-note {
+ display:block;
+ margin-top:18px;
+ color:#d1ceca;
+ font-size:12px;
+ letter-spacing:1px;
+}
+
+/* SERVIZI */
 
 section {
-    padding: 75px 8%;
+ padding:85px 8%;
 }
 
-.section-title {
-    text-align: center;
-    margin-bottom: 35px;
+.section-head {
+ text-align:center;
+ margin:0 auto 38px;
+ max-width:620px;
 }
 
-.section-title h2 {
-    font-size: 32px;
-    margin-bottom: 10px;
+.section-head h2 {
+ font-family:Georgia,serif;
+ font-size:clamp(30px,4vw,43px);
+ font-weight:500;
+ margin-bottom:12px;
 }
 
-.section-title p {
-    color: var(--muted);
-}
+.section-head p {color:#777}
 
 .services {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-    gap: 20px;
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:18px;
+ max-width:1050px;
+ margin:auto;
 }
 
 .service {
-    background: white;
-    padding: 28px;
-    border-radius: 18px;
-    border: 2px solid transparent;
-    box-shadow: 0 5px 25px #00000006;
-    cursor: pointer;
-    transition: .2s;
+ background:white;
+ border:1px solid #e6e3de;
+ border-radius:18px;
+ padding:27px;
+ text-align:left;
+ transition:.2s;
+ box-shadow:0 8px 30px #00000006;
 }
 
-.service:hover,
-.service.active {
-    border-color: var(--accent);
-    transform: translateY(-4px);
+.service:hover,.service.active {
+ border-color:var(--purple);
+ transform:translateY(-4px);
 }
 
-.service .emoji {
-    font-size: 32px;
-    margin-bottom: 18px;
+.service.active {background:#fbfaff}
+
+.emoji {
+ font-size:29px;
+ margin-bottom:19px;
 }
 
 .service h3 {
-    margin-bottom: 10px;
+ font-size:19px;
+ margin-bottom:8px;
 }
 
 .service p {
-    color: var(--muted);
-    line-height: 1.5;
-    font-size: 14px;
+ color:#777;
+ font-size:14px;
 }
 
 .duration {
-    display: inline-block;
-    margin-top: 18px;
-    color: var(--accent);
-    font-weight: bold;
-    font-size: 13px;
+ display:inline-block;
+ margin-top:18px;
+ color:var(--purple);
+ font-size:12px;
+ font-weight:800;
 }
+
+/* PRENOTAZIONE */
 
 .booking {
-    background: #efeff8;
+ position:relative;
+ isolation:isolate;
+ background:#252525 url("musashi-bg.webp") center/cover fixed no-repeat;
 }
 
-.booking-container {
-    max-width: 850px;
-    margin: auto;
-    background: white;
-    padding: 35px;
-    border-radius: 22px;
-    box-shadow: 0 10px 40px #00000008;
+.booking:before {
+ content:"";
+ position:absolute;
+ inset:0;
+ background:rgba(0,0,0,.65);
+ z-index:-1;
+}
+
+.booking .section-head h2 {color:white}
+.booking .section-head p {color:#ddd}
+
+.form-card {
+ max-width:790px;
+ margin:auto;
+ background:rgba(255,255,255,.98);
+ padding:clamp(22px,4vw,42px);
+ border-radius:22px;
+ box-shadow:0 20px 70px #0005;
 }
 
 label {
-    display: block;
-    font-weight: bold;
-    margin: 22px 0 9px;
+ display:block;
+ font-size:13px;
+ font-weight:800;
+ margin:20px 0 8px;
 }
 
-input, select, textarea {
-    width: 100%;
-    padding: 15px;
-    border: 1px solid #dedee8;
-    border-radius: 10px;
-    font-size: 15px;
-    outline: none;
-    background: white;
+input,select,textarea {
+ width:100%;
+ border:1px solid #dedde3;
+ background:white;
+ border-radius:10px;
+ padding:14px;
+ color:#222;
+ outline:none;
 }
 
-input:focus, select:focus, textarea:focus {
-    border-color: var(--accent);
+input:focus,select:focus,textarea:focus {
+ border-color:var(--purple);
 }
 
 textarea {
-    resize: vertical;
-    min-height: 90px;
-}
-
-.calendar {
-    display: grid;
-    grid-template-columns: repeat(7,1fr);
-    gap: 8px;
-    margin-top: 15px;
-}
-
-.day {
-    padding: 13px 4px;
-    background: #f5f5fa;
-    border-radius: 9px;
-    text-align: center;
-    font-size: 14px;
-}
-
-.day.selected {
-    background: var(--accent);
-    color: white;
-}
-
-.day:disabled {
-    opacity: .3;
-    cursor: not-allowed;
+ min-height:95px;
+ resize:vertical;
 }
 
 .calendar-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 20px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-top:13px;
 }
 
+.calendar-head strong {text-transform:capitalize}
+
 .calendar-head button {
-    background: #eeeaff;
-    color: var(--accent);
-    padding: 10px 15px;
-    border-radius: 8px;
+ border:0;
+ border-radius:9px;
+ padding:9px 14px;
+ background:#f0edff;
+ color:var(--purple);
+ font-weight:800;
+}
+
+.weekdays,.calendar {
+ display:grid;
+ grid-template-columns:repeat(7,minmax(0,1fr));
+ gap:7px;
+ text-align:center;
 }
 
 .weekdays {
-    display: grid;
-    grid-template-columns: repeat(7,1fr);
-    text-align: center;
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 20px;
+ margin-top:17px;
+ color:#888;
+ font-size:11px;
+ font-weight:700;
+}
+
+.calendar {margin-top:9px}
+
+.day {
+ min-height:40px;
+ border:0;
+ border-radius:9px;
+ background:#f4f3f6;
+}
+
+.day.selected {
+ background:var(--purple);
+ color:white;
+}
+
+.day:disabled {
+ opacity:.28;
+ cursor:not-allowed;
 }
 
 .times {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(90px,1fr));
-    gap: 10px;
-    margin-top: 15px;
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:9px;
+ margin-top:12px;
 }
 
 .time {
-    padding: 13px;
-    border-radius: 9px;
-    background: #f4f3fa;
-    color: var(--dark);
+ border:1px solid #e5e2ed;
+ background:#f6f5f8;
+ border-radius:9px;
+ padding:12px 5px;
 }
 
 .time.selected {
-    background: var(--accent);
-    color: white;
+ background:var(--purple);
+ color:white;
 }
 
-.time:disabled {
-    opacity: .35;
-    cursor: not-allowed;
-    text-decoration: line-through;
+.hint {
+ font-size:12px;
+ color:#888;
+ margin-top:9px;
 }
 
-.confirm {
-    width: 100%;
-    margin-top: 28px;
-    padding: 17px;
-    font-size: 16px;
+.form-grid {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:0 18px;
+}
+
+.field.full {grid-column:1/-1}
+
+.submit {
+ width:100%;
+ margin-top:27px;
+ padding:16px;
+}
+
+.success,.error {
+ display:none;
+ margin-top:18px;
+ padding:17px;
+ border-radius:12px;
+ font-size:14px;
 }
 
 .success {
-    display: none;
-    padding: 20px;
-    margin-top: 20px;
-    background: #e8f9ee;
-    color: #16783b;
-    border-radius: 12px;
-    line-height: 1.6;
+ background:#e8f7ed;
+ color:#176b35;
 }
 
+.error {
+ background:#fff0ee;
+ color:#a52a1c;
+}
+
+/* FOOTER */
+
 footer {
-    background: var(--dark);
-    color: white;
-    padding: 45px 8%;
-    text-align: center;
+ background:#151515;
+ color:white;
+ padding:45px 8%;
+ text-align:center;
 }
 
 footer p {
-    color: #aaaabd;
-    margin-top: 12px;
+ color:#aaa;
+ margin-top:10px;
+ font-size:14px;
 }
 
 footer a {
-    color: #b8aaff;
-    text-decoration: none;
-    margin: 10px;
+ color:#c4b5ff;
+ text-decoration:none;
+ margin:0 9px;
 }
 
-@media(max-width:600px) {
-    header {
-        padding: 0 5%;
-    }
+footer .logo {color:white}
 
-    .hero {
-        padding: 75px 6%;
-    }
+/* MOBILE */
 
-    section {
-        padding: 55px 6%;
-    }
+@media(max-width:760px) {
+ .hero {
+  min-height:590px;
+  background-position:58% center;
+ }
+ .hero:before {
+  background:linear-gradient(
+   90deg,rgba(0,0,0,.82),rgba(0,0,0,.38)
+  );
+ }
+ .services {grid-template-columns:1fr}
+ .booking {background-attachment:scroll}
+ section {padding-top:65px;padding-bottom:65px}
+}
 
-    .booking-container {
-        padding: 20px;
-    }
-
-    .day {
-        padding: 12px 1px;
-        font-size: 12px;
-    }
+@media(max-width:520px) {
+ header {height:66px}
+ .logo {font-size:25px}
+ .hero {min-height:560px;padding:65px 23px}
+ .hero h1 {font-size:44px}
+ .hero p {font-size:15px}
+ .form-grid {grid-template-columns:1fr}
+ .field.full {grid-column:auto}
+ .times {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .day {min-height:37px;font-size:13px}
+ .form-card {padding:20px 16px}
 }
 </style>
 </head>
@@ -332,258 +439,356 @@ footer a {
 <body>
 
 <header>
-    <div class="logo">Youccy<span>.</span></div>
-    <button class="primary" onclick="document.getElementById('prenota').scrollIntoView()">
-        Prenota ora
-    </button>
+ <a class="logo" href="#home">Youccy<span>.</span></a>
+ <a class="btn" href="#prenota">Prenota ora</a>
 </header>
 
-<div class="hero">
-    <h1>Prenota il tuo prossimo appuntamento <span>da Youccy.</span></h1>
-    <p>Il tuo tempo è prezioso. Scegli il servizio, trova il momento perfetto e prenota in pochi secondi.</p>
-    <button class="primary" onclick="document.getElementById('prenota').scrollIntoView()">
-        Prenota un appuntamento →
-    </button>
-</div>
+<main>
+
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="eyebrow">Il tuo tempo, la tua scelta</div>
+  <h1>Ogni incontro<br>inizia con un <span>momento.</span></h1>
+  <p>
+   Benvenuto su Youccy. Scegli il servizio,
+   trova il giorno giusto e inviaci la tua
+   richiesta di appuntamento.
+  </p>
+  <a class="btn" href="#prenota">
+   Prenota il tuo appuntamento →
+  </a>
+  <small class="hero-note">SEMPLICE · DIRETTO · PERSONALE</small>
+ </div>
+</section>
 
 <section id="servizi">
-    <div class="section-title">
-        <h2>I nostri servizi</h2>
-        <p>Scegli il servizio che desideri prenotare.</p>
-    </div>
+ <div class="section-head">
+  <div class="eyebrow">Scegli ciò che ti serve</div>
+  <h2>I servizi Youccy</h2>
+  <p>Seleziona una delle opzioni qui sotto.</p>
+ </div>
 
-    <div class="services">
-        <div class="service" onclick="chooseService(this,'Consulenza')">
-            <div class="emoji">💬</div>
-            <h3>Consulenza</h3>
-            <p>Un appuntamento per parlare delle tue esigenze.</p>
-            <span class="duration">30 minuti</span>
-        </div>
+ <div class="services">
 
-        <div class="service" onclick="chooseService(this,'Appuntamento personalizzato')">
-            <div class="emoji">📅</div>
-            <h3>Appuntamento</h3>
-            <p>Organizza un incontro personalizzato.</p>
-            <span class="duration">45 minuti</span>
-        </div>
+  <button class="service" type="button" data-service="Consulenza">
+   <div class="emoji">◉</div>
+   <h3>Consulenza</h3>
+   <p>Un momento dedicato alle tue esigenze.</p>
+   <span class="duration">30 MINUTI</span>
+  </button>
 
-        <div class="service" onclick="chooseService(this,'Assistenza')">
-            <div class="emoji">🤝</div>
-            <h3>Assistenza</h3>
-            <p>Ricevi supporto e informazioni.</p>
-            <span class="duration">30 minuti</span>
-        </div>
-    </div>
+  <button class="service" type="button" data-service="Appuntamento personalizzato">
+   <div class="emoji">◷</div>
+   <h3>Appuntamento</h3>
+   <p>Organizza un incontro personalizzato.</p>
+   <span class="duration">45 MINUTI</span>
+  </button>
+
+  <button class="service" type="button" data-service="Assistenza">
+   <div class="emoji">✳</div>
+   <h3>Assistenza</h3>
+   <p>Supporto, chiarimenti e informazioni.</p>
+   <span class="duration">30 MINUTI</span>
+  </button>
+
+ </div>
 </section>
 
 <section class="booking" id="prenota">
-    <div class="section-title">
-        <h2>Prenota il tuo appuntamento</h2>
-        <p>Compila i campi e scegli data e orario.</p>
+
+ <div class="section-head">
+  <div class="eyebrow">Il prossimo passo</div>
+  <h2>Prenota il tuo appuntamento</h2>
+  <p>Inserisci i tuoi dati e scegli data e orario.</p>
+ </div>
+
+ <div class="form-card">
+
+  <form id="bookingForm">
+
+   <input type="hidden" name="_subject" value="Nuova richiesta Youccy">
+   <input type="hidden" name="_template" value="table">
+
+   <div class="field">
+    <label for="service">Servizio</label>
+    <select id="service" name="Servizio" required>
+     <option value="">Seleziona un servizio</option>
+     <option>Consulenza</option>
+     <option>Appuntamento personalizzato</option>
+     <option>Assistenza</option>
+    </select>
+   </div>
+
+   <div class="field">
+    <label>Data</label>
+
+    <div class="calendar-head">
+     <button type="button" id="prevMonth">←</button>
+     <strong id="monthLabel"></strong>
+     <button type="button" id="nextMonth">→</button>
     </div>
 
-    <div class="booking-container">
-
-        <form id="bookingForm">
-
-            <label>Servizio</label>
-            <select id="service" required>
-                <option value="">Seleziona un servizio</option>
-                <option>Consulenza</option>
-                <option>Appuntamento personalizzato</option>
-                <option>Assistenza</option>
-            </select>
-
-            <label>Seleziona la data</label>
-            <div class="calendar-head">
-                <button type="button" onclick="changeMonth(-1)">←</button>
-                <strong id="month"></strong>
-                <button type="button" onclick="changeMonth(1)">→</button>
-            </div>
-
-            <div class="weekdays">
-                <span>Lun</span><span>Mar</span><span>Mer</span>
-                <span>Gio</span><span>Ven</span><span>Sab</span><span>Dom</span>
-            </div>
-
-            <div class="calendar" id="calendar"></div>
-
-            <input type="hidden" id="date" required>
-
-            <label>Seleziona l'orario</label>
-            <div class="times" id="times">
-                <p style="color:#888">Prima seleziona una data.</p>
-            </div>
-
-            <input type="hidden" id="time" required>
-
-            <label>Nome e cognome</label>
-            <input type="text" id="name" placeholder="Il tuo nome" required>
-
-            <label>Email</label>
-            <input type="email" id="email" placeholder="esempio@email.com" required>
-
-            <label>Telefono</label>
-            <input type="tel" id="phone" placeholder="+39 000 000 0000" required>
-
-            <label>Note aggiuntive (opzionale)</label>
-            <textarea id="notes" placeholder="Scrivi eventuali informazioni..."></textarea>
-
-            <button type="submit" class="primary confirm">
-                Conferma prenotazione →
-            </button>
-
-        </form>
-
-        <div class="success" id="success"></div>
+    <div class="weekdays">
+     <span>Lun</span><span>Mar</span><span>Mer</span>
+     <span>Gio</span><span>Ven</span><span>Sab</span><span>Dom</span>
     </div>
+
+    <div class="calendar" id="calendar"></div>
+    <input type="hidden" id="date" name="Data" required>
+   </div>
+
+   <div class="field">
+    <label>Orario</label>
+    <div class="times" id="times">
+     <p class="hint">Seleziona prima una data.</p>
+    </div>
+    <input type="hidden" id="time" name="Orario" required>
+    <p class="hint">Gli orari sono indicativi e da confermare.</p>
+   </div>
+
+   <div class="form-grid">
+
+    <div class="field">
+     <label for="name">Nome e cognome</label>
+     <input id="name" name="Nome" autocomplete="name" required placeholder="Il tuo nome">
+    </div>
+
+    <div class="field">
+     <label for="phone">Telefono</label>
+     <input id="phone" name="Telefono" type="tel" autocomplete="tel" required placeholder="+39 ...">
+    </div>
+
+    <div class="field full">
+     <label for="email">Email</label>
+     <input id="email" name="Email" type="email" autocomplete="email" required placeholder="nome@email.com">
+    </div>
+
+    <div class="field full">
+     <label for="notes">Note aggiuntive</label>
+     <textarea id="notes" name="Note" placeholder="Eventuali informazioni..."></textarea>
+    </div>
+
+   </div>
+
+   <button class="btn submit" id="submitBtn" type="submit">
+    Invia richiesta di prenotazione →
+   </button>
+
+  </form>
+
+  <div class="success" id="success" role="status"></div>
+  <div class="error" id="error" role="alert"></div>
+
+ </div>
 </section>
 
+</main>
+
 <footer>
-    <div class="logo" style="color:white">Youccy<span>.</span></div>
-    <p>Il tuo appuntamento, in modo semplice.</p>
-    <p>Orari: da definire</p>
-    <p>Indirizzo: da inserire</p>
-    <p>Contatti: da inserire</p>
-    <p>
-        <a href="#">Instagram</a>
-        <a href="#">Facebook</a>
-    </p>
-    <p style="margin-top:25px;font-size:12px">
-        © 2026 Youccy. Tutti i diritti riservati.
-    </p>
+ <a class="logo" href="#home">Youccy<span>.</span></a>
+ <p>Il tuo appuntamento, in modo semplice.</p>
+ <p>Email: <a href="mailto:youccy08@gmail.com">youccy08@gmail.com</a></p>
+ <p>Orari e indirizzo: da definire</p>
+ <p><a href="#">Instagram</a> <a href="#">Facebook</a></p>
+ <p style="margin-top:25px;font-size:12px">
+  © 2026 Youccy. Tutti i diritti riservati.
+ </p>
 </footer>
 
 <script>
-const calendar = document.getElementById('calendar');
-const monthLabel = document.getElementById('month');
+const calendar=document.getElementById('calendar');
+const monthLabel=document.getElementById('monthLabel');
+const dateInput=document.getElementById('date');
+const timeInput=document.getElementById('time');
+const timesBox=document.getElementById('times');
 
-let current = new Date();
-current.setDate(1);
+let view=new Date();
+view.setDate(1);
+view.setHours(0,0,0,0);
 
-let selectedDate = '';
-let selectedTime = '';
+let selectedDate='';
+
+function localISO(d) {
+ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
 
 function renderCalendar() {
-    calendar.innerHTML = '';
+ calendar.innerHTML='';
 
-    const year = current.getFullYear();
-    const month = current.getMonth();
+ const y=view.getFullYear();
+ const m=view.getMonth();
 
-    monthLabel.textContent = current.toLocaleDateString('it-IT',{
-        month:'long',year:'numeric'
-    });
+ monthLabel.textContent=view.toLocaleDateString('it-IT',{
+  month:'long',year:'numeric'
+ });
 
-    const first = new Date(year,month,1);
-    let offset = (first.getDay()+6)%7;
-    const days = new Date(year,month+1,0).getDate();
+ const offset=(new Date(y,m,1).getDay()+6)%7;
+ const total=new Date(y,m+1,0).getDate();
 
-    for(let i=0;i<offset;i++){
-        calendar.appendChild(document.createElement('div'));
-    }
+ for(let i=0;i<offset;i++) {
+  calendar.appendChild(document.createElement('span'));
+ }
 
-    for(let d=1;d<=days;d++){
-        const date = new Date(year,month,d);
-        const iso = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+ const today=new Date();
+ today.setHours(0,0,0,0);
 
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'day';
-        btn.textContent = d;
+ for(let d=1;d<=total;d++) {
+  const date=new Date(y,m,d);
+  const iso=localISO(date);
+  const b=document.createElement('button');
 
-        const today = new Date();
-        today.setHours(0,0,0,0);
+  b.type='button';
+  b.className='day';
+  b.textContent=d;
 
-        if(date < today || date.getDay() === 0){
-            btn.disabled = true;
-        }
+  if(date<today || date.getDay()===0) {
+   b.disabled=true;
+  }
 
-        if(iso === selectedDate) btn.classList.add('selected');
+  if(iso===selectedDate) b.classList.add('selected');
 
-        btn.onclick = () => {
-            selectedDate = iso;
-            document.getElementById('date').value = iso;
-            selectedTime = '';
-            document.getElementById('time').value = '';
-            renderCalendar();
-            renderTimes();
-        };
+  b.addEventListener('click',()=>{
+   selectedDate=iso;
+   dateInput.value=iso;
+   timeInput.value='';
+   renderCalendar();
+   renderTimes();
+  });
 
-        calendar.appendChild(btn);
-    }
+  calendar.appendChild(b);
+ }
 }
 
-function changeMonth(direction){
-    const next = new Date(current.getFullYear(),current.getMonth()+direction,1);
-    const today = new Date();
-    today.setDate(1);
-    today.setHours(0,0,0,0);
+function renderTimes() {
+ timesBox.innerHTML='';
 
-    if(next < today) return;
+ ['09:00','10:00','11:00','12:00','14:00','15:00','16:00','17:00'].forEach(hour=>{
+  const b=document.createElement('button');
 
-    current = next;
-    renderCalendar();
+  b.type='button';
+  b.className='time';
+  b.textContent=hour;
+
+  b.addEventListener('click',()=>{
+   timeInput.value=hour;
+   document.querySelectorAll('.time').forEach(x=>x.classList.remove('selected'));
+   b.classList.add('selected');
+  });
+
+  timesBox.appendChild(b);
+ });
 }
 
-function renderTimes(){
-    const container = document.getElementById('times');
-    container.innerHTML = '';
+document.getElementById('prevMonth').addEventListener('click',()=>{
+ const now=new Date();
+ now.setDate(1);
+ now.setHours(0,0,0,0);
 
-    const hours = ['09:00','10:00','11:00','12:00','14:00','15:00','16:00','17:00'];
+ const prev=new Date(view.getFullYear(),view.getMonth()-1,1);
 
-    hours.forEach(hour=>{
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'time';
-        btn.textContent = hour;
+ if(prev>=now) {
+  view=prev;
+  renderCalendar();
+ }
+});
 
-        btn.onclick = ()=>{
-            selectedTime = hour;
-            document.getElementById('time').value = hour;
+document.getElementById('nextMonth').addEventListener('click',()=>{
+ view=new Date(view.getFullYear(),view.getMonth()+1,1);
+ renderCalendar();
+});
 
-            document.querySelectorAll('.time').forEach(t=>t.classList.remove('selected'));
-            btn.classList.add('selected');
-        };
+document.querySelectorAll('.service').forEach(card=>{
+ card.addEventListener('click',()=>{
+  document.getElementById('service').value=card.dataset.service;
 
-        container.appendChild(btn);
-    });
-}
+  document.querySelectorAll('.service').forEach(x=>{
+   x.classList.toggle('active',x===card);
+  });
 
-function chooseService(element,name){
-    document.querySelectorAll('.service').forEach(s=>s.classList.remove('active'));
-    element.classList.add('active');
-    document.getElementById('service').value = name;
-}
+  document.getElementById('prenota').scrollIntoView({
+   behavior:'smooth'
+  });
+ });
+});
 
-document.getElementById('service').onchange = ()=>{
-    document.querySelectorAll('.service').forEach(s=>{
-        s.classList.toggle('active',s.querySelector('h3').textContent === document.getElementById('service').value);
-    });
-};
+document.getElementById('service').addEventListener('change',e=>{
+ document.querySelectorAll('.service').forEach(x=>{
+  x.classList.toggle('active',x.dataset.service===e.target.value);
+ });
+});
 
-document.getElementById('bookingForm').addEventListener('submit',e=>{
-    e.preventDefault();
+/* INVIO EMAIL */
 
-    if(!selectedDate || !selectedTime){
-        alert('Seleziona una data e un orario.');
-        return;
-    }
+document.getElementById('bookingForm').addEventListener('submit',async e=>{
+ e.preventDefault();
 
-    const name = document.getElementById('name').value;
-    const service = document.getElementById('service').value;
-    const date = new Date(selectedDate+'T12:00:00').toLocaleDateString('it-IT');
+ const success=document.getElementById('success');
+ const error=document.getElementById('error');
+ const button=document.getElementById('submitBtn');
 
-    document.getElementById('success').style.display = 'block';
-    document.getElementById('success').innerHTML = `
-        <h3>✓ Richiesta di prenotazione completata!</h3>
-        <p>Grazie ${name}!</p>
-        <p>Servizio: ${service}</p>
-        <p>Data: ${date}</p>
-        <p>Orario: ${selectedTime}</p>
-        <p>La richiesta è stata visualizzata in questa pagina.</p>
-    `;
+ success.style.display='none';
+ error.style.display='none';
 
-    document.getElementById('success').scrollIntoView({behavior:'smooth'});
+ if(!dateInput.value || !timeInput.value) {
+  error.textContent='Seleziona una data e un orario.';
+  error.style.display='block';
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent='Invio in corso...';
+
+ try {
+  const response=await fetch(
+   'https://formsubmit.co/ajax/youccy08@gmail.com',
+   {
+    method:'POST',
+    headers:{
+     'Content-Type':'application/json',
+     'Accept':'application/json'
+    },
+    body:JSON.stringify(
+     Object.fromEntries(new FormData(e.target))
+    )
+   }
+  );
+
+  if(!response.ok) throw new Error('Invio non riuscito');
+
+  const result=await response.json();
+
+  if(result.success!==true) {
+   throw new Error('Errore di invio');
+  }
+
+  success.textContent=
+   '✓ Richiesta inviata! Grazie. La prenotazione sarà effettiva solo dopo la conferma di Youccy.';
+
+  success.style.display='block';
+
+  e.target.reset();
+  selectedDate='';
+  dateInput.value='';
+  timeInput.value='';
+
+  timesBox.innerHTML='<p class="hint">Seleziona prima una data.</p>';
+
+  document.querySelectorAll('.service').forEach(x=>{
+   x.classList.remove('active');
+  });
+
+  renderCalendar();
+
+ } catch(err) {
+  error.textContent=
+   'Invio non riuscito. Riprova oppure scrivi a youccy08@gmail.com.';
+
+  error.style.display='block';
+
+ } finally {
+  button.disabled=false;
+  button.textContent='Invia richiesta di prenotazione →';
+ }
 });
 
 renderCalendar();
@@ -591,3 +796,4 @@ renderCalendar();
 
 </body>
 </html>
+
