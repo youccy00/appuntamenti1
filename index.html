@@ -101,10 +101,10 @@ header {
  inset:0;
  z-index:-1;
  background:linear-gradient(
-  90deg,
-  rgba(0,0,0,.82),
-  rgba(0,0,0,.55) 43%,
-  rgba(0,0,0,.12)
+ 90deg,
+ rgba(0,0,0,.82),
+ rgba(0,0,0,.55) 43%,
+ rgba(0,0,0,.12)
  );
 }
 
@@ -404,7 +404,7 @@ footer a {
 
 footer .logo {color:white}
 
-/* WHATSAPP BUSINESS */
+/* WHATSAPP */
 
 .whatsapp-button {
  position:fixed;
@@ -620,7 +620,6 @@ footer .logo {color:white}
  </p>
 </footer>
 
-<!-- WHATSAPP BUSINESS -->
 <a
  class="whatsapp-button"
  href="https://wa.me/639273931365?text=Ciao%21%20Ho%20visitato%20Youccy%20e%20vorrei%20informazioni%20su%20un%20appuntamento."
@@ -753,7 +752,7 @@ document.getElementById('service').addEventListener('change',e=>{
  });
 });
 
-/* INVIO EMAIL */
+/* INVIO EMAIL CON FORMSUBMIT */
 
 document.getElementById('bookingForm').addEventListener('submit',async e=>{
  e.preventDefault();
@@ -789,12 +788,14 @@ document.getElementById('bookingForm').addEventListener('submit',async e=>{
    }
   );
 
-  if(!response.ok) throw new Error('Invio non riuscito');
+  if(!response.ok) {
+   throw new Error('Errore HTTP ' + response.status);
+  }
 
   const result=await response.json();
 
-  if(result.success!==true) {
-   throw new Error('Errore di invio');
+  if(String(result.success).toLowerCase()!=='true') {
+   throw new Error(result.message || 'FormSubmit non ha accettato la richiesta.');
   }
 
   success.textContent=
@@ -816,8 +817,11 @@ document.getElementById('bookingForm').addEventListener('submit',async e=>{
   renderCalendar();
 
  } catch(err) {
+  console.error('Errore FormSubmit:',err);
+
   error.textContent=
-   'Invio non riuscito. Riprova oppure scrivi a youccy08@gmail.com.';
+   'Invio non riuscito: ' + err.message +
+   '. Controlla la connessione e l’attivazione di FormSubmit.';
 
   error.style.display='block';
 
